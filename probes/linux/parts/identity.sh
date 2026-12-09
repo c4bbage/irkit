@@ -1,0 +1,10 @@
+echo "hostname=$(hostname 2>/dev/null)"
+echo "machine_id=$(head -n 1 /etc/machine-id 2>/dev/null)"
+echo "product_uuid=$(head -n 1 /sys/class/dmi/id/product_uuid 2>/dev/null)"
+echo "kernel=$(uname -srm)"
+echo "now_epoch=$(date +%s)"
+echo "now_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+echo "tz_offset=$(date +%z)"
+grep -E '^(NAME|VERSION_ID|PRETTY_NAME)=' /etc/os-release 2>/dev/null | head -n 5
+[ -r /etc/redhat-release ] && echo "redhat_release=$(head -n 1 /etc/redhat-release)"
+if has ip; then ip -o addr 2>/dev/null | awk '{print "addr=" $2 " " $4}' | head -n 40; fi

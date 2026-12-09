@@ -1,0 +1,9 @@
+# name version args parts...
+# args: "-" for none, else comma-separated name:type[:default]; type is int or path.
+identity 1 - identity
+triage 2 - identity uptime_time logins processes proc_anomalies listeners connections cron systemd_units startup_files authorized_keys tmp_dirs recent_files log_coverage hidden_check sys_context
+process 1 pid:int proc_status proc_environ_keys proc_fds proc_sockets proc_maps proc_parents
+persistence 2 - cron systemd_units startup_files authorized_keys shell_profiles pam suid_unusual kernel_modules
+web 2 days:int:7 web_servers web_config web_logs web_recent
+container 1 - container_list container_inspect container_diff
+integrity 1 - bin_hashes pkg_verify
