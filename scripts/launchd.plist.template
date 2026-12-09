@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  L2 定时清队列的模板。仅为模板，bootstrap 不会加载它。
+  使用前：替换 {{REPO}} {{HOME}} {{CLAUDE_DIR}}，复制到 ~/Library/LaunchAgents/，
+  再 launchctl load。launchd 的 PATH 很干净，必须显式写出 claude 与 make 所在目录。
+  建议专门建一个没有生产凭据的系统用户或机器运行（见 docs/autonomy.md §安全）。
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>autodev.{{REPO_NAME}}</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-lc</string>
+    <string>cd {{REPO}} &amp;&amp; ./scripts/run.sh --drain 3</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>{{CLAUDE_DIR}}:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <key>HOME</key><string>{{HOME}}</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>2</integer><key>Minute</key><integer>0</integer></dict>
+  <key>StandardOutPath</key><string>{{REPO}}/.autodev/launchd.out.log</string>
+  <key>StandardErrorPath</key><string>{{REPO}}/.autodev/launchd.err.log</string>
+</dict>
+</plist>
