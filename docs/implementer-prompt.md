@@ -29,7 +29,7 @@
 
 ## 禁止
 
-- 不得修改受保护路径：`ACCEPTANCE.md`、`AGENTS.md`、`CLAUDE.md`、`LESSONS.md`、`README.md`、`Makefile`、`scripts/`、`tasks/`、`decisions/`、`loops/`、`docs/principles.md`、`docs/*prompt.md`、`golden/**/expect.yaml`、`.github/`。
+- 不得修改受保护路径：`ACCEPTANCE.md`、`AGENTS.md`、`CLAUDE.md`、`LESSONS.md`、`README.md`、`docs/charter.md`、`Makefile`、`scripts/`、`tasks/`、`decisions/`、`loops/`、`docs/principles.md`、`docs/*prompt.md`、`golden/**/expect.yaml`、`.github/`。
   需要改它们说明任务本身有问题——停下来，在最终汇报里写明原因，**不要改**。
 - 不得 push、不得切换分支、不得操作其他 worktree。
 - 不碰真实环境与真实凭据。

@@ -7,7 +7,7 @@
 | 场景 | 先读 |
 |---|---|
 | 任何改动之前 | `LESSONS.md`（已踩过的坑） |
-| 理解项目是什么、不做什么 | `README.md` |
+| 理解项目是什么、不做什么 | `docs/charter.md`（章程）；用法见 `README.md` |
 | 宣布「完成」之前 | `ACCEPTANCE.md`，并实际执行 |
 | 改某个子系统之前 | `docs/subsystems/<子系统>.md`（有则读；改完同一提交里同步，文档必须与代码一致） |
 | 接到任务、拆任务 | `docs/task-template.md` |

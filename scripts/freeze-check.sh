@@ -11,12 +11,12 @@ warn() { printf '  [warn] %s\n' "$*"; }
 echo "v1 冻结检查：$ROOT"
 
 # 1. 待填项
-for f in README.md docs/principles.md; do
+for f in docs/charter.md docs/principles.md; do
   n=$(grep -c '【' "$f" 2>/dev/null || true)
   if [ "${n:-0}" -eq 0 ]; then ok "$f 无未填的【】"; else bad "$f 仍有 $n 处【】待人填写"; fi
 done
-grep -qE '^- .+' <(sed -n '/第一版明确不做/,/^## /p' README.md | grep -v '【') \
-  && ok "README「不做」清单有内容" || bad "README「不做」清单为空"
+grep -qE '^- .+' <(sed -n '/第一版明确不做/,/^## /p' docs/charter.md | grep -v '【') \
+  && ok "章程「不做」清单有内容" || bad "章程「不做」清单为空"
 
 # 2. 验收可执行
 if run_timeout "$ACCEPT_TIMEOUT" bash -c "$ACCEPT_CMD" >/dev/null 2>&1; then ok "$ACCEPT_CMD 通过"; else bad "$ACCEPT_CMD 未通过（未配置或已红）"; fi

@@ -26,7 +26,7 @@
 
 ## 依据（按优先级）
 
-1. `README.md`「第一版明确不做」
+1. `docs/charter.md`「第一版明确不做」
 2. `decisions/`（人已做出的决定）
 3. `docs/replies/`（人写好的回复话术，如果存在）
 4. `docs/subsystems/`（子系统不变量）

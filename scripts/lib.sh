@@ -15,7 +15,7 @@ default MAIN_BRANCH 'main'
 default ACCEPT_CMD 'make accept'
 default TEST_CMD 'make test'
 default TEST_PATH_REGEX '(^|/)(tests?|spec|__tests__)/|_test\.[A-Za-z]+$|\.test\.[A-Za-z]+$|\.spec\.[A-Za-z]+$|(^|/)test_[^/]+$'
-default PROTECTED_REGEX '^(ACCEPTANCE\.md|AGENTS\.md|CLAUDE\.md|LESSONS\.md|README\.md|Makefile|\.gitignore|scripts/|tasks/|decisions/|loops/|docs/principles\.md|docs/[a-z-]*prompt\.md|golden/.*expect\.yaml|\.github/)'
+default PROTECTED_REGEX '^(ACCEPTANCE\.md|AGENTS\.md|CLAUDE\.md|LESSONS\.md|README\.md|Makefile|\.gitignore|scripts/|tasks/|decisions/|loops/|docs/principles\.md|docs/charter\.md|docs/[a-z-]*prompt\.md|golden/.*expect\.yaml|\.github/)'
 default IMPL_TOOLS 'Read,Grep,Glob,Edit,Write,Bash(git add:*),Bash(git commit:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(make test:*),Bash(make accept:*)'
 default REVIEW_TOOLS 'Read,Grep,Glob,Bash(git log:*),Bash(git show:*),Bash(git diff:*),Bash(git status:*)'
 default MAX_ATTEMPTS 2
