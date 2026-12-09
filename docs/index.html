@@ -51,6 +51,12 @@
   li { margin: .3rem 0; }
   table { border-collapse: collapse; width: 100%; font-size: .95rem; }
   th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .why { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1rem; counter-reset: why; }
+  .why li { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem; margin: 0; counter-increment: why; }
+  .why h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+  .why h3::before { content: counter(why) ". "; color: var(--accent); }
+  .why p { margin: .4rem 0; font-size: .95rem; }
+  .k { display: block; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .lang { margin-top: 4.5rem; }
   footer { color: var(--muted); font-size: .9rem; padding-top: 2.5rem; padding-bottom: 3rem; margin-top: 3rem; border-top: 1px solid var(--line); }
 </style>
@@ -58,6 +64,7 @@
 <body>
 <header>
   <nav aria-label="Page">
+    <a href="#why">Why</a>
     <a href="#what">What it does</a>
     <a href="#start">Quick start</a>
     <a href="#agents">For agents</a>
@@ -71,6 +78,20 @@
 </header>
 
 <main>
+  <section id="why">
+    <h2>Why it exists</h2>
+    <p>Incident response on a host is repetitive, noisy and easy to get wrong in the same few ways. irkit is built around six of them.</p>
+    <ol class="why">
+      <li><h3>Every incident starts from scratch.</h3><p><span class="k">What goes wrong</span> A sizeable incident produces hundreds of one-off scripts, most written for one host or one question, and the next incident writes them again.</p><p><span class="k">What irkit does</span> A small fixed set of subcommands and built-in probes covers the first round: connect, collect, pull logs, analyze, file under a case.</p></li>
+      <li><h3>Raw output drowns the reader.</h3><p><span class="k">What goes wrong</span> Tens of thousands of lines of process lists and logs do not fit in an agent's context, and a person skims them.</p><p><span class="k">What irkit does</span> Raw output stays on disk. What comes back is a summary with a hard byte limit, and each finding gives the evidence file and line range to fetch when detail is needed.</p></li>
+      <li><h3>Collecting changes the scene.</h3><p><span class="k">What goes wrong</span> Ad-hoc commands leave shell history and stray files on the host, and hosts get mixed up when identity is not pinned first.</p><p><span class="k">What irkit does</span> Probes are read-only, checked by an allowlist lint that fails closed, and record the host's identity first. Tests compare the filesystem before and after.</p></li>
+      <li><h3>The attacker writes part of your input.</h3><p><span class="k">What goes wrong</span> Log lines, file names and process arguments are attacker-controlled. Fed to an agent as-is they can carry instructions, and summaries leak credentials.</p><p><span class="k">What irkit does</span> Text from the target is escaped, truncated and confined to fields marked untrusted. Credential-shaped strings are masked.</p></li>
+      <li><h3>“Nothing found” gets over-read.</h3><p><span class="k">What goes wrong</span> A truncated output, a probe that did not finish or a packed binary with no strings can all look like a clean result.</p><p><span class="k">What irkit does</span> Incomplete runs are reported as partial with a distinct exit code, checks that were not done are named, and no result says “clean” or “safe”.</p></li>
+      <li><h3>Conclusions cannot be re-checked.</h3><p><span class="k">What goes wrong</span> A week later nobody can say which command on which host produced a claim.</p><p><span class="k">What irkit does</span> Every run is filed under a case with its script, raw output, SHA-256 and time. A finding is a pointer into that evidence, not a paraphrase.</p></li>
+    </ol>
+    <p>The organisational side of incident response (log retention, egress policy, asset inventory, on-call) is outside what a tool can fix and outside irkit.</p>
+  </section>
+
   <section id="what">
     <h2>What it does</h2>
     <ul class="grid">
@@ -151,6 +172,16 @@ irkit show e:&lt;run-id&gt;/raw.out --lines 120-140</code></pre>
     <h2>中文简介</h2>
     <p>irkit 是一个命令行工具，用在 Linux 主机安全事件的最初几个小时：只读采集，原始证据留在磁盘上，输出一份有长度上限的摘要，每条发现都指回它出自哪几行。它既给终端前的人用，也给 AI agent 调用。单个静态可执行文件，没有依赖。</p>
     <p class="status"><strong>状态：开发版，尚未发布。</strong>只在三个容器镜像里跑过，还没有在真实主机上做过有记录的验收。</p>
+    <h3>为什么做它，解决什么问题</h3>
+    <p>主机应急这件事重复、嘈杂，而且总在同样几个地方出错。irkit 针对的是下面六个问题。</p>
+    <ol class="why">
+      <li><h3>每起事件都从头写脚本。</h3><p><span class="k">会出什么事</span> 一起较大的事件会写出几百个一次性脚本，多数只针对一台主机或一个问题，下一起事件又重写一遍。</p><p><span class="k">irkit 怎么处理</span> 用少量固定的子命令和内置探针完成第一轮：连主机、采集、拉日志、分析、记入案件。</p></li>
+      <li><h3>原始输出把人和 agent 都淹没。</h3><p><span class="k">会出什么事</span> 几万行进程列表和日志放不进 agent 的上下文，人也只能扫一眼。</p><p><span class="k">irkit 怎么处理</span> 原始输出留在磁盘上。返回的是有字节上限的摘要，每条发现给出证据文件和行号范围，要细节时再取。</p></li>
+      <li><h3>采集动作本身改动现场。</h3><p><span class="k">会出什么事</span> 临时敲的命令会留下 shell 历史和零散文件；没先固定主机身份，台账和实际主机会错配。</p><p><span class="k">irkit 怎么处理</span> 探针只读，由一个「认不出就拒绝」的允许清单检查把关，并且先记录主机身份。测试会比对采集前后的文件系统。</p></li>
+      <li><h3>输入里有一部分是攻击者写的。</h3><p><span class="k">会出什么事</span> 日志、文件名、进程参数都是攻击者能控制的内容，原样交给 agent 可能夹带指令，摘要里还会泄露凭据。</p><p><span class="k">irkit 怎么处理</span> 来自目标机的文本经过转义、截断，只出现在标明「不可信」的字段里。口令和令牌形态的内容会被打码。</p></li>
+      <li><h3>「没发现」被读成「没问题」。</h3><p><span class="k">会出什么事</span> 输出被截断、探针没跑完、加壳文件搜不到字符串，看起来都像干净的结果。</p><p><span class="k">irkit 怎么处理</span> 没跑完的结果标为「不完整」并用单独的退出码；没做的检查会写明；任何结果都不会说「干净」「安全」。</p></li>
+      <li><h3>结论没法复核。</h3><p><span class="k">会出什么事</span> 一周后没人说得清某个判断来自哪台主机上的哪条命令。</p><p><span class="k">irkit 怎么处理</span> 每次运行连同脚本、原始输出、SHA-256、时间一起归入案件。发现是指向证据的引用，不是转述。</p></li>
+    </ol>
     <h3>做什么</h3>
     <ul>
       <li>案件与证据：每次运行归到一个案件下，保存原始输出、SHA-256 和元数据。</li>

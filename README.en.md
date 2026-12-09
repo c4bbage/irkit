@@ -6,6 +6,21 @@ irkit is a command-line toolkit for the first hours of an incident on a Linux ho
 
 It is a single static binary with no dependencies.
 
+## Why it exists
+
+Incident response on a host is repetitive, noisy and easy to get wrong in the same few ways. irkit is built around six of them.
+
+| Problem | What goes wrong | What irkit does about it |
+|---|---|---|
+| **Every incident starts from scratch.** | A sizeable incident produces hundreds of one-off scripts, most written for one host or one question, and the next incident writes them again. | A small fixed set of subcommands and built-in probes covers the first round: connect, collect, pull logs, analyze, file under a case. |
+| **Raw output drowns the reader.** | Tens of thousands of lines of process lists and logs do not fit in an agent's context, and a person skims them. | Raw output stays on disk. What comes back is a summary with a hard byte limit, and each finding gives the evidence file and line range to fetch when detail is needed. |
+| **Collecting changes the scene.** | Ad-hoc commands leave shell history and stray files on the host, and hosts get mixed up when identity is not pinned first. | Probes are read-only, checked by an allowlist lint that fails closed, and record the host's identity first. Tests compare the filesystem before and after. |
+| **The attacker writes part of your input.** | Log lines, file names and process arguments are attacker-controlled. Fed to an agent as-is they can carry instructions, and summaries leak credentials. | Text from the target is escaped, truncated and confined to fields marked untrusted. Credential-shaped strings are masked. |
+| **“Nothing found” gets over-read.** | A truncated output, a probe that did not finish or a packed binary with no strings can all look like a clean result. | Incomplete runs are reported as partial with a distinct exit code, checks that were not done are named, and no result says “clean” or “safe”. |
+| **Conclusions cannot be re-checked.** | A week later nobody can say which command on which host produced a claim. | Every run is filed under a case with its script, raw output, SHA-256 and time. A finding is a pointer into that evidence, not a paraphrase. |
+
+The organisational side of incident response (log retention, egress policy, asset inventory, on-call) is outside what a tool can fix and outside irkit.
+
 ## What it does
 
 - **Cases.** Every run is filed under a case, with the raw output, its SHA-256 and a `meta.json`.
