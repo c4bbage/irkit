@@ -168,7 +168,6 @@ type Transport interface {
 
 | 位置 | 回答的问题 | 谁改 | 多久变一次 |
 |---|---|---|---|
-| `docs/charter.md` | 章程：是什么、给谁用、不做什么（一页） | 人 | 很少 |
 | `docs/requirements.md` | 为什么做、要哪些能力、待裁决的取舍 | 人定，agent 起草 | 每个版本 |
 | `docs/design.md`（本文） | 怎么实现 | agent，人审 | 随实现 |
 | `docs/contracts/*.md` | 对外承诺什么（带编号，逐条可测） | 人批准 | 改一条就是改接口 |

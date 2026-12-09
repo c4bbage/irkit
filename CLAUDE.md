@@ -6,7 +6,6 @@
 
 | 位置 | 回答的问题 | 谁能改 |
 |---|---|---|
-| `docs/charter.md` | 章程：是什么、谁用、不做什么 | 人（【】不得代填） |
 | `README.md`、`README.zh-CN.md` | 对外的用法说明，英文为默认 | agent 起草，人定；不得把「未验证」写成「支持」 |
 | `docs/requirements.md` | 为什么做、要哪些能力、待裁决项 | agent 起草，人定 |
 | `docs/design.md` | 怎么实现 | agent，随实现同步 |
