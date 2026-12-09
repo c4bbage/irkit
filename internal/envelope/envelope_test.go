@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"irkit/internal/i18n"
+	"github.com/c4bbage/irkit/internal/i18n"
 )
 
 func big(n int) *Result {

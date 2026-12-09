@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"irkit/internal/envelope"
+	"github.com/c4bbage/irkit/internal/envelope"
 )
 
 // classicSecure builds a classic syslog sshd log whose line numbers are

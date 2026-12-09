@@ -16,14 +16,14 @@ import (
 	"time"
 	_ "time/tzdata"
 
-	"irkit/internal/analyze"
-	"irkit/internal/casestore"
-	"irkit/internal/envelope"
-	"irkit/internal/guard"
-	"irkit/internal/i18n"
-	"irkit/internal/probe"
-	"irkit/internal/summarize"
-	"irkit/internal/transport"
+	"github.com/c4bbage/irkit/internal/analyze"
+	"github.com/c4bbage/irkit/internal/casestore"
+	"github.com/c4bbage/irkit/internal/envelope"
+	"github.com/c4bbage/irkit/internal/guard"
+	"github.com/c4bbage/irkit/internal/i18n"
+	"github.com/c4bbage/irkit/internal/probe"
+	"github.com/c4bbage/irkit/internal/summarize"
+	"github.com/c4bbage/irkit/internal/transport"
 )
 
 // Version is the irkit version.

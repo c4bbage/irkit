@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"irkit/internal/guard"
-	"irkit/internal/probe"
+	"github.com/c4bbage/irkit/internal/guard"
+	"github.com/c4bbage/irkit/internal/probe"
 )
 
 // covers: PRB-06 PRB-20 PRB-21 PRB-01 PRB-12

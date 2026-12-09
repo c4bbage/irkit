@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"irkit/internal/envelope"
+	"github.com/c4bbage/irkit/internal/envelope"
 )
 
 func accessFixture(t *testing.T) string {

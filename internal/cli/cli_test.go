@@ -13,7 +13,7 @@ import (
 	"testing"
 	"unicode"
 
-	"irkit/internal/envelope"
+	"github.com/c4bbage/irkit/internal/envelope"
 )
 
 const plugin = `#!/bin/sh

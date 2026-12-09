@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"irkit/internal/i18n"
+	"github.com/c4bbage/irkit/internal/i18n"
 )
 
 // fence wraps untrusted text in a labelled code block (ENV-31). The text has

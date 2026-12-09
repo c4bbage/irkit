@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"irkit/internal/envelope"
-	"irkit/internal/guard"
-	"irkit/internal/probe"
+	"github.com/c4bbage/irkit/internal/envelope"
+	"github.com/c4bbage/irkit/internal/guard"
+	"github.com/c4bbage/irkit/internal/probe"
 )
 
 const perCodeCap = 40

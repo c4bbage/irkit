@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"irkit/internal/envelope"
-	"irkit/internal/i18n"
+	"github.com/c4bbage/irkit/internal/envelope"
+	"github.com/c4bbage/irkit/internal/i18n"
 )
 
 var (

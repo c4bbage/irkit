@@ -15,7 +15,7 @@ import (
 	"regexp"
 	"strings"
 
-	"irkit/internal/envelope"
+	"github.com/c4bbage/irkit/internal/envelope"
 )
 
 // ANL-13, ANL-20: one file. Hash, identify, detect packing, then list

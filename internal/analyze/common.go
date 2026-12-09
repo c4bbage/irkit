@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"irkit/internal/envelope"
+	"github.com/c4bbage/irkit/internal/envelope"
 )
 
 // rfc formats t as RFC 3339 in UTC (ENV-14).

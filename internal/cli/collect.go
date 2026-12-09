@@ -14,13 +14,13 @@ import (
 	"strings"
 	"time"
 
-	"irkit/internal/bundle"
-	"irkit/internal/casestore"
-	"irkit/internal/envelope"
-	"irkit/internal/guard"
-	"irkit/internal/probe"
-	"irkit/internal/summarize"
-	"irkit/internal/transport"
+	"github.com/c4bbage/irkit/internal/bundle"
+	"github.com/c4bbage/irkit/internal/casestore"
+	"github.com/c4bbage/irkit/internal/envelope"
+	"github.com/c4bbage/irkit/internal/guard"
+	"github.com/c4bbage/irkit/internal/probe"
+	"github.com/c4bbage/irkit/internal/summarize"
+	"github.com/c4bbage/irkit/internal/transport"
 )
 
 // DefaultCollectDir is a memory-backed file system: collecting there does not

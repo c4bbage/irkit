@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"irkit/internal/envelope"
+	"github.com/c4bbage/irkit/internal/envelope"
 )
 
 func (e *env) file(name, content string) string {

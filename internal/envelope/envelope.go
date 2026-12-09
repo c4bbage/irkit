@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"irkit/internal/guard"
-	"irkit/internal/i18n"
+	"github.com/c4bbage/irkit/internal/guard"
+	"github.com/c4bbage/irkit/internal/i18n"
 )
 
 const (

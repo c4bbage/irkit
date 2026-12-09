@@ -12,8 +12,8 @@ import (
 	"strconv"
 	"strings"
 
-	"irkit/internal/guard"
-	"irkit/probes"
+	"github.com/c4bbage/irkit/internal/guard"
+	"github.com/c4bbage/irkit/probes"
 )
 
 // MaxSize is the size cap for one built probe (PRB-06).

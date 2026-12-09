@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"irkit/internal/envelope"
+	"github.com/c4bbage/irkit/internal/envelope"
 )
 
 // ANL-10: Nginx and Apache access logs (common and combined formats).

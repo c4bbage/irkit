@@ -6,7 +6,7 @@ import (
 	"os"
 	"testing"
 
-	"irkit/internal/envelope"
+	"github.com/c4bbage/irkit/internal/envelope"
 )
 
 // fakeELF returns a 64-byte ELF64 x86-64 header with no sections and no

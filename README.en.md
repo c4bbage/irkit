@@ -98,7 +98,7 @@ make build     # dist/irkit for this machine
 make accept    # unit tests, cross-compilation, read-only lint, container tests (needs Docker)
 ```
 
-Requires Go. Targets need Linux kernel 3.2 or later (inferred from the Go toolchain's requirements).
+Requires Go. Get the source with `git clone https://github.com/c4bbage/irkit`. Targets need Linux kernel 3.2 or later (inferred from the Go toolchain's requirements).
 
 ## Documentation
 
@@ -108,3 +108,7 @@ Requires Go. Targets need Linux kernel 3.2 or later (inferred from the Go toolch
 - `docs/specs/` — one directory per change.
 
 Most documents are in Chinese for now.
+
+## License
+
+Apache-2.0. See `LICENSE`.

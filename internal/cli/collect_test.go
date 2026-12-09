@@ -13,10 +13,10 @@ import (
 	"testing"
 	"unicode"
 
-	"irkit/internal/bundle"
-	"irkit/internal/envelope"
-	"irkit/internal/probe"
-	"irkit/internal/transport"
+	"github.com/c4bbage/irkit/internal/bundle"
+	"github.com/c4bbage/irkit/internal/envelope"
+	"github.com/c4bbage/irkit/internal/probe"
+	"github.com/c4bbage/irkit/internal/transport"
 )
 
 // mkBundle builds a bundle from canned probe output. No probe is run.

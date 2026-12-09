@@ -1,4 +1,4 @@
-module irkit
+module github.com/c4bbage/irkit
 
 go 1.26.1
 

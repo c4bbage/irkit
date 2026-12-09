@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"irkit/internal/envelope"
-	"irkit/internal/probe"
+	"github.com/c4bbage/irkit/internal/envelope"
+	"github.com/c4bbage/irkit/internal/probe"
 )
 
 var lastNotes string

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"irkit/internal/envelope"
+	"github.com/c4bbage/irkit/internal/envelope"
 )
 
 // ANL-11: sshd lines from secure / auth.log. Classic syslog timestamps carry

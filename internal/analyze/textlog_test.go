@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"irkit/internal/envelope"
+	"github.com/c4bbage/irkit/internal/envelope"
 )
 
 // covers: ANL-14 exact match counts, line ranges and count-by keys

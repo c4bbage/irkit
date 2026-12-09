@@ -1,5 +1,9 @@
 # irkit
 
+> **English:** [README.en.md](README.en.md) · **中文说明：** [README.zh-CN.md](README.zh-CN.md) · **Page:** <https://c4bbage.github.io/irkit/>
+>
+> 本文件是项目章程（范围与不做），由负责人填写。用法见上面两份文档。
+
 > 状态：草案。【】处由人填写，agent 不得代填。冻结前的讨论改这个文件。
 
 ## 做什么

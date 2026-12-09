@@ -16,7 +16,7 @@ import (
 	"strings"
 	"time"
 
-	"irkit/internal/envelope"
+	"github.com/c4bbage/irkit/internal/envelope"
 )
 
 // ANL-12, ANL-22: static scan of a directory or an archive for web-shell

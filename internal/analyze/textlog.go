@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"irkit/internal/envelope"
+	"github.com/c4bbage/irkit/internal/envelope"
 )
 
 // ANL-14, ANL-21: a generic, non-judging locator. It reports where lines

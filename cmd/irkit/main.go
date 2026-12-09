@@ -4,7 +4,7 @@ package main
 import (
 	"os"
 
-	"irkit/internal/cli"
+	"github.com/c4bbage/irkit/internal/cli"
 )
 
 func main() {

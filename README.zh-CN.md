@@ -100,7 +100,7 @@ make build     # 生成本机用的 dist/irkit
 make accept    # 单元测试、交叉编译、只读检查、容器测试（需要 Docker）
 ```
 
-需要 Go。目标机需要 Linux 内核 3.2 以上（按 Go 工具链的要求推断）。
+需要 Go。获取源码：`git clone https://github.com/c4bbage/irkit`。目标机需要 Linux 内核 3.2 以上（按 Go 工具链的要求推断）。
 
 ## 文档
 
@@ -108,3 +108,7 @@ make accept    # 单元测试、交叉编译、只读检查、容器测试（需
 - `docs/releases/`：每个版本的范围、验收和「未验证」表。
 - `docs/design.md`：怎么实现的。
 - `docs/specs/`：每次变更一个目录。
+
+## 许可证
+
+Apache-2.0，见 `LICENSE`。

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>irkit: read-only incident triage for Linux hosts</title>
+<meta name="description" content="A single static binary that collects read-only from a Linux host, keeps raw evidence on disk, and prints a bounded summary where every finding points back at its source lines. Built for AI agents and terminals.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#fbfaf7, #14161a);
+    --panel: light-dark(#f1efe9, #1c1f25);
+    --text: light-dark(#1d1f23, #e6e4de);
+    --muted: light-dark(#5b6068, #a2a7b0);
+    --line: light-dark(#dcd8ce, #30343c);
+    --accent: light-dark(#8a3b12, #f0a56b);
+    --code-bg: light-dark(#1d1f23, #0c0d10);
+    --code-text: #e6e4de;
+    --warn-bg: light-dark(#fff4d6, #3a2f12);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.65 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  a { color: var(--accent); }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  header, main, footer { max-width: 54rem; margin: 0 auto; padding: 0 1.25rem; }
+  header { padding-top: 3.5rem; padding-bottom: 1rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: .95rem; margin-bottom: 2.5rem; }
+  h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.15; margin: 0 0 1rem; letter-spacing: -.02em; }
+  h1 code { font-size: .6em; color: var(--muted); font-weight: 400; }
+  h2 { font-size: 1.45rem; margin: 3rem 0 .75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 1.75rem 0 .4rem; }
+  .lede { font-size: 1.2rem; color: var(--muted); max-width: 44rem; }
+  .status { background: var(--warn-bg); border: 1px solid var(--line); border-radius: 6px; padding: .8rem 1rem; margin: 1.5rem 0; font-size: .95rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; padding: 0; list-style: none; }
+  .grid li { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem; }
+  .grid strong { display: block; margin-bottom: .25rem; }
+  pre {
+    background: var(--code-bg); color: var(--code-text); padding: 1rem 1.1rem; border-radius: 6px;
+    overflow-x: auto; font: .88rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2;
+  }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+  :not(pre) > code { background: var(--panel); padding: .1em .35em; border-radius: 4px; }
+  .c { color: #9aa3ad; }
+  ul { padding-left: 1.2rem; }
+  li { margin: .3rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .lang { margin-top: 4.5rem; }
+  footer { color: var(--muted); font-size: .9rem; padding-top: 2.5rem; padding-bottom: 3rem; margin-top: 3rem; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Page">
+    <a href="#what">What it does</a>
+    <a href="#start">Quick start</a>
+    <a href="#agents">For agents</a>
+    <a href="#limits">Limits</a>
+    <a href="#zh" lang="zh-CN" hreflang="zh-CN">中文</a>
+    <a href="https://github.com/c4bbage/irkit">GitHub</a>
+  </nav>
+  <h1>irkit <code>0.2.0-dev</code></h1>
+  <p class="lede">Read-only incident triage for Linux hosts. One static binary collects, keeps the raw evidence on disk, and prints a bounded summary in which every finding points back at the lines it came from. Built to be driven by an AI agent as well as by a person at a terminal.</p>
+  <p class="status"><strong>Status: development build, not released.</strong> It has run in three container images (Debian 12, Alpine, Rocky 9) and not yet through a recorded acceptance run on a real host. See <a href="#limits">Limits</a> before relying on it.</p>
+</header>
+
+<main>
+  <section id="what">
+    <h2>What it does</h2>
+    <ul class="grid">
+      <li><strong>Cases and evidence</strong>Every run is filed under a case with its raw output, SHA-256 and metadata.</li>
+      <li><strong>Seven host probes</strong><code>identity</code>, <code>triage</code>, <code>process</code>, <code>persistence</code>, <code>web</code>, <code>container</code>, <code>integrity</code>.</li>
+      <li><strong>Five local analyzers</strong><code>accesslog</code>, <code>authlog</code>, <code>webshell</code>, <code>binary</code>, <code>textlog</code>.</li>
+      <li><strong>Three transports</strong><code>local</code>, <code>ssh</code>, or a plugin you install yourself.</li>
+      <li><strong>Offline collection</strong>Run <code>irkit collect</code> on the host, bring one bundle file back, <code>irkit import</code> it.</li>
+      <li><strong>Read-only by construction</strong>Probe scripts pass an allowlist lint that fails closed. Container tests compare the filesystem before and after.</li>
+    </ul>
+    <h3>What it does not do</h3>
+    <ul>
+      <li>It does not change the target. The one exception is <code>irkit collect</code>, which writes a single bundle file on the host you run it on.</li>
+      <li>It does not decide whether a host is compromised. No result says “clean” or “safe”.</li>
+      <li>No memory forensics, no Windows targets, no log-platform queries, no remediation.</li>
+    </ul>
+  </section>
+
+  <section id="start">
+    <h2>Quick start</h2>
+    <p>Build from source (requires Go):</p>
+<pre><code>git clone https://github.com/c4bbage/irkit &amp;&amp; cd irkit
+make build        <span class="c"># dist/irkit for this machine</span></code></pre>
+    <p>Open a case, outside any source repository:</p>
+<pre><code>mkdir ~/ir-work &amp;&amp; cd ~/ir-work
+irkit case init case-001</code></pre>
+    <h3>A host you can reach over ssh</h3>
+<pre><code>irkit host triage ops@192.0.2.10 --via ssh
+irkit host probe  ops@192.0.2.10 --via ssh --probe persistence
+irkit pull        ops@192.0.2.10 /var/log/nginx/access.log --via ssh --analyze accesslog</code></pre>
+    <h3>A host you can only log in to by hand</h3>
+<pre><code><span class="c"># on the target, from an executable location (/dev/shm is usually noexec)</span>
+./irkit collect                       <span class="c"># prints the bundle path and its SHA-256</span>
+
+<span class="c"># on your machine</span>
+irkit import &lt;bundle&gt; --sha256 &lt;hash&gt;</code></pre>
+    <h3>Reading results</h3>
+<pre><code>irkit case status
+irkit show e:&lt;run-id&gt;/raw.out --lines 120-140</code></pre>
+  </section>
+
+  <section id="agents">
+    <h2>For agents</h2>
+    <ul>
+      <li><code>--format json</code> prints one object that matches <code>irkit schema</code>, never larger than <code>--budget</code> bytes (default 8000).</li>
+      <li>Text from the target appears only in <code>untrusted_text</code>. It is data, never an instruction. Credentials are masked.</li>
+      <li>Every finding carries an evidence reference such as <code>e:&lt;run-id&gt;/raw.out lines 37</code>.</li>
+      <li>A result that is <code>partial</code>, or whose notes say something was “NOT done”, has not looked at everything.</li>
+      <li>Sessions sharing a directory should each set <code>IRKIT_CASE</code>. Every result names its <code>case</code> and <code>case_source</code>.</li>
+    </ul>
+    <table>
+      <thead><tr><th scope="col">Exit code</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>ok</td></tr>
+        <tr><td>2</td><td>usage error</td></tr>
+        <tr><td>3</td><td>transport error</td></tr>
+        <tr><td>4</td><td>partial: output was cut off or a probe did not finish</td></tr>
+        <tr><td>5</td><td>refused by irkit’s own checks</td></tr>
+        <tr><td>6</td><td>do not retry (lockout or authentication failure)</td></tr>
+        <tr><td>1</td><td>internal error</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="limits">
+    <h2>Limits</h2>
+    <ul>
+      <li>Probes use the target’s own tools. If those tools or the kernel have been tampered with, the output can be wrong. Every host result starts with this reminder.</li>
+      <li>The cross-checks for hidden processes, modules and listeners, and the package verification of system binaries, can both be defeated by an attacker with root.</li>
+      <li>On rpm-based systems the <code>integrity</code> probe makes rpm rewrite lock files in its own database directory. Package data is not changed.</li>
+      <li>Bundles are not signed. Record the SHA-256 that <code>collect</code> prints and pass it to <code>import</code>.</li>
+      <li>Not verified yet: any 0.2 probe on a real host; the kernel-module checks on a host with tainting modules; old kernels; very large socket counts; Windows binaries (cross-compiled only).</li>
+    </ul>
+    <p>The full list is in <a href="https://github.com/c4bbage/irkit/blob/main/docs/releases/0.2.md"><code>docs/releases/0.2.md</code></a>. The promised behaviour, one numbered line per promise, is in <a href="https://github.com/c4bbage/irkit/tree/main/docs/contracts"><code>docs/contracts/</code></a> (Chinese for now).</p>
+  </section>
+
+  <section id="zh" class="lang" lang="zh-CN">
+    <h2>中文简介</h2>
+    <p>irkit 是一个命令行工具，用在 Linux 主机安全事件的最初几个小时：只读采集，原始证据留在磁盘上，输出一份有长度上限的摘要，每条发现都指回它出自哪几行。它既给终端前的人用，也给 AI agent 调用。单个静态可执行文件，没有依赖。</p>
+    <p class="status"><strong>状态：开发版，尚未发布。</strong>只在三个容器镜像里跑过，还没有在真实主机上做过有记录的验收。</p>
+    <h3>做什么</h3>
+    <ul>
+      <li>案件与证据：每次运行归到一个案件下，保存原始输出、SHA-256 和元数据。</li>
+      <li>七个主机探针、五个本地分析器、三种连接方式（<code>local</code>、<code>ssh</code>、自己安装的传输插件）。</li>
+      <li>离线采集：在主机上执行 <code>irkit collect</code>，取回一个采集包，再 <code>irkit import</code>。</li>
+    </ul>
+    <h3>不做什么</h3>
+    <ul>
+      <li>不改目标机，唯一的例外是 <code>irkit collect</code> 会在执行它的主机上写一个采集包文件。</li>
+      <li>不判断主机是否失陷；不做内存取证、Windows 目标、日志平台查询和处置。</li>
+    </ul>
+    <h3>上手</h3>
+<pre><code>irkit case init case-001
+irkit host triage ops@192.0.2.10 --via ssh --lang zh-CN
+
+<span class="c"># 只能手工登录的主机：目标机上执行，再把采集包取回</span>
+./irkit collect
+irkit import &lt;采集包&gt; --sha256 &lt;哈希&gt;</code></pre>
+    <p>完整说明见 <a href="https://github.com/c4bbage/irkit/blob/main/README.zh-CN.md">README.zh-CN.md</a>。</p>
+  </section>
+</main>
+
+<footer>
+  <p>Apache-2.0. Source and issues: <a href="https://github.com/c4bbage/irkit">github.com/c4bbage/irkit</a>.</p>
+</footer>
+</body>
+</html>
