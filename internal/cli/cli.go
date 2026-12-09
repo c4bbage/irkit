@@ -27,7 +27,7 @@ import (
 )
 
 // Version is the irkit version.
-const Version = "0.2.0-dev"
+const Version = "0.2.0"
 
 const maxStderr = 2000
 

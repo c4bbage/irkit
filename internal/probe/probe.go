@@ -111,11 +111,11 @@ func (p *Probe) ArgsText() string {
 	for _, x := range p.Args {
 		s := x.Name
 		if x.Default != "" {
-			s += "=" + x.Default
+			s += ":default:" + x.Default // only characters that pass the output's value check
 		}
 		a = append(a, s)
 	}
-	return strings.Join(a, ",")
+	return strings.Join(a, "+")
 }
 
 // Build validates the arguments and returns the script to send (PRB-01, PRB-12).

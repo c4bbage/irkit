@@ -6,7 +6,7 @@ irkit 是一个命令行工具，用来排查 Linux 服务器上的安全事件�
 
 它只有一个程序文件，不需要安装别的东西。人可以在终端里直接用，AI 助手也可以把它当工具调用。
 
-**状态：** 开发版 0.2.0-dev，已在 Debian 12、Alpine、Rocky 9 三种容器里测试。哪些内容在哪里测过，记录在 [`docs/releases/0.2.md`](docs/releases/0.2.md)。
+**状态：** 版本 0.2.0，已在 Debian 12、Alpine、Rocky 9 三种容器里测试。哪些内容在哪里测过，记录在 [`docs/releases/0.2.md`](docs/releases/0.2.md)。
 
 ## 工作方式
 
@@ -77,6 +77,7 @@ flowchart LR
 ## 快速上手
 
 ```sh
+# 从 https://github.com/c4bbage/irkit/releases 下载程序文件，或者自己构建：
 git clone https://github.com/c4bbage/irkit && cd irkit
 make build                              # 需要 Go，生成 dist/irkit
 

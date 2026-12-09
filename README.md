@@ -6,7 +6,7 @@ irkit is a command-line tool for investigating a security incident on a Linux se
 
 It is one program file with nothing else to install. A person can run it in a terminal, and an AI assistant can run it as a tool.
 
-**Status:** development build 0.2.0-dev. Tested in Debian 12, Alpine and Rocky 9 containers. The record of what has been tested where is in [`docs/releases/0.2.md`](docs/releases/0.2.md).
+**Status:** version 0.2.0. Tested in Debian 12, Alpine and Rocky 9 containers. The record of what has been tested where is in [`docs/releases/0.2.md`](docs/releases/0.2.md).
 
 ## How it works
 
@@ -77,6 +77,7 @@ flowchart LR
 ## Quick start
 
 ```sh
+# download a program file from https://github.com/c4bbage/irkit/releases, or build it:
 git clone https://github.com/c4bbage/irkit && cd irkit
 make build                              # needs Go; produces dist/irkit
 
