@@ -2,6 +2,8 @@
 
 **中文：** [README.zh-CN.md](README.zh-CN.md) · **Page:** <https://c4bbage.github.io/irkit/>
 
+<p align="center"><img src="docs/assets/irkit-hero.webp" alt="Many scattered files narrow into a single row, pass through a terminal window, and come out as a short list." width="480"></p>
+
 irkit is a command-line tool for investigating a security incident on a Linux server. It reads information from the server, saves everything it read on your own machine, and gives you a short summary. Each line of the summary tells you which saved file and which lines it came from, so you can open the original whenever you want to check.
 
 It is one program file with nothing else to install. A person can run it in a terminal, and an AI assistant can run it as a tool.

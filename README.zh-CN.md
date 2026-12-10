@@ -2,6 +2,8 @@
 
 **English:** [README.md](README.md) · **页面：** <https://c4bbage.github.io/irkit/>
 
+<p align="center"><img src="docs/assets/irkit-hero.webp" alt="大量散落的文件逐渐收拢成一行，经过一个终端窗口，变成一份短清单。" width="480"></p>
+
 irkit 是一个命令行工具，用来排查 Linux 服务器上的安全事件。它从服务器读取信息，把读到的全部内容保存在你自己的机器上，然后给你一份简短的摘要。摘要的每一条都写明出自哪个保存的文件、哪几行，想核对时随时能打开原文。
 
 它只有一个程序文件，不需要安装别的东西。人可以在终端里直接用，AI 助手也可以把它当工具调用。

@@ -36,6 +36,9 @@
   h2 { font-size: 1.45rem; margin: 3rem 0 .75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
   h3 { font-size: 1.05rem; margin: 1.75rem 0 .4rem; }
   .lede { font-size: 1.2rem; color: var(--muted); max-width: 44rem; }
+  .hero { display: grid; gap: 1.5rem 2.5rem; align-items: center; }
+  .hero img { display: block; width: 100%; max-width: 24rem; height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 6px; }
+  @media (min-width: 52rem) { .hero { grid-template-columns: minmax(0, 1fr) 19rem; } }
   .status { background: var(--warn-bg); border: 1px solid var(--line); border-radius: 6px; padding: .8rem 1rem; margin: 1.5rem 0; font-size: .95rem; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; padding: 0; list-style: none; }
   .grid li { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem; }
@@ -76,9 +79,14 @@
     <a href="#zh" lang="zh-CN" hreflang="zh-CN">中文</a>
     <a href="https://github.com/c4bbage/irkit">GitHub</a>
   </nav>
+  <div class="hero">
+  <div>
   <h1>irkit <code>0.2.0</code></h1>
   <p class="lede">A command-line tool for investigating a security incident on a Linux server. It reads information from the server, saves everything it read on your own machine, and gives you a short summary. Each line of the summary tells you which saved file and which lines it came from.</p>
   <p>One program file, nothing else to install. A person can run it in a terminal, and an AI assistant can run it as a tool.</p>
+  </div>
+  <img src="assets/irkit-hero.webp" alt="Many scattered files narrow into a single row, pass through a terminal window, and come out as a short list." width="1280" height="1280" fetchpriority="high">
+  </div>
   <p class="status"><strong>Version 0.2.0.</strong> Tested in Debian 12, Alpine and Rocky 9 containers. The record of what has been tested where is in <a href="https://github.com/c4bbage/irkit/blob/main/docs/releases/0.2.md">docs/releases/0.2.md</a>.</p>
 </header>
 
